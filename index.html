@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhojanam AI – Local Vendors &amp; Food Prices</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🍛 Bhojanam AI<small>Local vendors, fresh food, honest prices</small></h1>
+  <button class="pri" id="toggleAdd">+ Register vendor</button>
+</header>
+
+<section id="add">
+  <strong>Register your food stall / kitchen</strong>
+  <div class="g" style="margin-top:8px">
+    <input id="fName" placeholder="Vendor name">
+    <select id="fType"><option>Street stall</option><option>Home kitchen</option><option>Dhaba</option><option>Sweet shop</option><option>Tiffin service</option></select>
+    <input id="fArea" placeholder="Area / locality">
+    <input id="fPhone" placeholder="Phone (optional)" inputmode="tel">
+  </div>
+  <textarea id="fItems" rows="5" placeholder="One item per line: name - price&#10;Chole Bhature - 70&#10;Paneer Roll - 90 - veg&#10;Egg Roll - 60 - nonveg"></textarea>
+  <div class="note">Items are veg by default. Add “nonveg” as the third part for non-veg dishes.</div>
+  <div class="row" style="margin-top:8px"><button class="pri" id="saveV">Add to Bhojanam</button><span id="fMsg" class="note"></span></div>
+</section>
+
+<section class="ask">
+  <div class="row">
+    <input id="q" placeholder="Ask: “cheap veg thali under 100” or “best chaat”" aria-label="Ask Bhojanam">
+    <button class="pri" id="go">Ask</button>
+  </div>
+  <div class="row" style="margin-top:8px" id="chips"></div>
+  <div id="ai" class="ai" hidden></div>
+</section>
+
+<div class="filters">
+  <span class="seg row" id="seg">
+    <button data-f="all" class="on">All</button><button data-f="veg">🟢 Veg</button><button data-f="nonveg">🔴 Non-veg</button>
+  </span>
+  <label>Max ₹ <input id="maxp" type="number" min="0" placeholder="any" style="width:90px"></label>
+  <label>Sort <select id="sort"><option value="rating">Top rated</option><option value="cheap">Cheapest first</option><option value="name">Name</option></select></label>
+  <label style="flex:1;min-width:140px"><input id="area" placeholder="Filter by area"></label>
+</div>
+
+<div id="list" class="grid"></div>
+<p class="note" id="count"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
